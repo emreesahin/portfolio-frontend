@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "title": "Portfolio API",
+    "summary": "Laravel 12 + Sanctum + Spatie Roles & Permissions",
+    "category_id": 1,
+    "url_github": "https://github.com/emreesahin/portfolio-api",
+    "url_live": "https://portfolio.emre.dev",
+    "gallery": [
+      "/mock/portfolio1.jpg",
+      "/mock/portfolio2.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Portfolio Frontend",
+    "summary": "React + TypeScript + Tailwind + Framer Motion",
+    "category_id": 2,
+    "url_github": "https://github.com/emreesahin/portfolio-frontend",
+    "url_live": "https://portfolio.emre.dev",
+    "gallery": [
+      "/mock/frontend1.jpg",
+      "/mock/frontend2.jpg",
+      "/mock/frontend3.jpg"
+    ]
+  }
+]

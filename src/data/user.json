@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Emre Şahin",
+  "email": "emre@example.com",
+  "roles": ["Admin"],
+  "stats": {
+    "projects": 8,
+    "categories": 5,
+    "messages": 14
+  }
+}

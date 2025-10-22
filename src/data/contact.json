@@ -1,0 +1,15 @@
+{
+  "title": "Get in Touch",
+  "subtitle": "Do you have any questions or projects in mind? Feel free to reach out!",
+  "socials": {
+    "github": "https://github.com/emreesahin",
+    "linkedin": "https://www.linkedin.com/in/emreesahin",
+    "email": "mailto:emre@example.com"
+  },
+  "form": {
+    "namePlaceholder": "Your Name",
+    "emailPlaceholder": "Your Email",
+    "messagePlaceholder": "Your Message",
+    "buttonText": "Send"
+  }
+}

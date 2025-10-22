@@ -1,0 +1,17 @@
+{
+  "name": "Emre Şahin",
+  "role": "Full-Stack Developer • ML Enthusiast",
+  "avatar": "/mock/avatar.jpg",
+  "bio": [
+    "Hi, I’m Emre Şahin 👋 I am a dedicated Full-Stack Developer with a strong passion for building modern, scalable, and user-friendly web applications. I specialize in combining clean backend architecture with dynamic and responsive frontend interfaces.",
+    "My professional journey includes working on HR Management Systems, Stock Tracking Platforms, Rental & Payment Systems, and several Machine Learning projects. These experiences have shaped my ability to solve complex problems with practical and efficient solutions.",
+    "Beyond full-stack development, I’m continuously enhancing my skills in Machine Learning and Reinforcement Learning, exploring how intelligent systems can optimize decision-making. I also focus on DevOps practices and frequently deploy applications on Hetzner, Vercel, and Dockerized environments."
+  ],
+  "skills": {
+    "Backend": ["Laravel", "PHP", "Flask", "Node.js"],
+    "Frontend": ["React", "Next.js", "TypeScript", "Tailwind", "MUI"],
+    "Database": ["MySQL", "PostgreSQL", "MSSQL"],
+    "Tools": ["Git", "Docker", "Postman", "Nginx"],
+    "ML / AI": ["Python", "NumPy", "Pandas", "Scikit-Learn", "Q-Learning"]
+  }
+}

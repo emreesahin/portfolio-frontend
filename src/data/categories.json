@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Backend" },
+  { "id": 2, "name": "Frontend" },
+  { "id": 3, "name": "Machine Learning" },
+  { "id": 4, "name": "Mobile" }
+]
