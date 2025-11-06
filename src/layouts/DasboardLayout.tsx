@@ -15,6 +15,7 @@ import WorkIcon from "@mui/icons-material/Work";
 import CategoryIcon from "@mui/icons-material/Category";
 import PersonIcon from "@mui/icons-material/Person";
 import LogoutIcon from "@mui/icons-material/Logout";
+import MailIcon from "@mui/icons-material/Mail";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const drawerWidth = 240;
@@ -33,14 +34,17 @@ export default function DashboardLayout({ children, title }: Props) {
     navigate("/login");
   };
 
+  // 🔹 Menü tanımları
   const menuItems = [
     { text: "Dashboard", icon: <DashboardIcon />, path: "/dashboard" },
+    { text: "Home Content", icon: <WorkIcon />, path: "/dashboard/content" },
     { text: "Projects", icon: <WorkIcon />, path: "/dashboard/projects" },
     {
       text: "Categories",
       icon: <CategoryIcon />,
       path: "/dashboard/categories",
     },
+    { text: "Messages", icon: <MailIcon />, path: "/dashboard/messages" },
     { text: "Profile", icon: <PersonIcon />, path: "/dashboard/profile" },
   ];
 
@@ -48,24 +52,29 @@ export default function DashboardLayout({ children, title }: Props) {
     <Box sx={{ display: "flex", minHeight: "100vh" }}>
       <CssBaseline />
 
-      {/* 🔹 Üst Bar */}
+      {/* 🔷 ÜST BAR */}
       <AppBar
         position="fixed"
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
-          background: "linear-gradient(90deg, #1e293b, #111827)",
+          background: "linear-gradient(90deg, #1e293b, #0f172a)",
           color: "white",
           boxShadow: "0 2px 10px rgba(0,0,0,0.3)",
         }}
       >
         <Toolbar>
-          <Typography variant="h6" noWrap sx={{ fontWeight: "bold" }}>
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+            sx={{ fontWeight: "bold", letterSpacing: 0.5 }}
+          >
             {title || "Admin Dashboard"}
           </Typography>
         </Toolbar>
       </AppBar>
 
-      {/* 🔹 Sidebar */}
+      {/* 🟦 SOL MENÜ (Sidebar) */}
       <Drawer
         variant="permanent"
         sx={{
@@ -76,7 +85,7 @@ export default function DashboardLayout({ children, title }: Props) {
             boxSizing: "border-box",
             background: "linear-gradient(180deg, #0f172a 0%, #1e293b 100%)",
             color: "white",
-            borderRight: "1px solid rgba(255,255,255,0.05)",
+            borderRight: "1px solid rgba(255,255,255,0.08)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -89,7 +98,6 @@ export default function DashboardLayout({ children, title }: Props) {
           <Box sx={{ flexGrow: 1 }}>
             {menuItems.map((item, index) => {
               const isActive = location.pathname === item.path;
-
               return (
                 <Button
                   key={index}
@@ -122,6 +130,7 @@ export default function DashboardLayout({ children, title }: Props) {
           </Box>
         </Box>
 
+        {/* 🔻 ÇIKIŞ BUTONU */}
         <Box>
           <Divider sx={{ bgcolor: "rgba(255,255,255,0.1)", my: 2 }} />
           <Button
@@ -146,7 +155,6 @@ export default function DashboardLayout({ children, title }: Props) {
         </Box>
       </Drawer>
 
-      {/* 🔹 İçerik Alanı */}
       <Box
         component="main"
         sx={{
@@ -154,6 +162,7 @@ export default function DashboardLayout({ children, title }: Props) {
           background: "linear-gradient(to bottom, #0f172a, #000)",
           color: "white",
           p: 4,
+          minHeight: "100vh",
         }}
       >
         <Toolbar />

@@ -4,6 +4,7 @@ import baseCategories from "../data/categories.json";
 import about from "../data/about.json";
 import contact from "../data/contact.json";
 import user from "../data/user.json";
+import content from "../data/content.json";
 
 // 🔹 In-memory mock veriler (runtime'da güncellenebilir)
 let projects = [...(baseProjects as Project[])];
@@ -129,4 +130,29 @@ export const getContactData = async () => {
 export const getUserProfile = async () => {
   await sleep(300);
   return user;
+};
+
+
+
+export const getHomeContent = async () => {
+  await new Promise((res) => setTimeout(res, 200));
+  return content.home; // ✅ artık veri döner
+};
+
+export const updateHomeContent = async (newContent: any) => {
+  console.log("🟢 updateHomeContent (mock):", newContent);
+  await new Promise((res) => setTimeout(res, 400));
+  // mock: normalde burada API'ye gönderilirdi
+  return { success: true, data: newContent };
+};
+
+
+import messages from "../data/messages.json";
+
+// ...
+
+export const getMessages = async () => {
+  console.log("📨 getMessages çağrıldı (mock)");
+  await new Promise((res) => setTimeout(res, 300));
+  return messages;
 };

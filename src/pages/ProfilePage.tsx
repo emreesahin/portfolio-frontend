@@ -8,6 +8,8 @@ import {
   Divider,
   Button,
   TextField,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import { motion } from "framer-motion";
 import type { UserProfile } from "../types/user";
@@ -18,6 +20,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [editMode, setEditMode] = useState(false);
+  const [passwordMode, setPasswordMode] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -25,6 +28,18 @@ export default function ProfilePage() {
     summary: "",
     role: "",
   });
+
+  const [passwordForm, setPasswordForm] = useState({
+    current: "",
+    new: "",
+    confirm: "",
+  });
+
+  const [snackbar, setSnackbar] = useState<{
+    open: boolean;
+    message: string;
+    severity: "success" | "error";
+  }>({ open: false, message: "", severity: "success" });
 
   useEffect(() => {
     getProfile()
@@ -46,8 +61,12 @@ export default function ProfilePage() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setPasswordForm((prev) => ({ ...prev, [name]: value }));
+  };
+
   const handleSave = () => {
-    // mock olarak local state'e yazıyoruz
     setUser((prev) =>
       prev
         ? {
@@ -60,6 +79,31 @@ export default function ProfilePage() {
         : null
     );
     setEditMode(false);
+    setSnackbar({
+      open: true,
+      message: "Profil bilgileri başarıyla güncellendi.",
+      severity: "success",
+    });
+  };
+
+  const handlePasswordSave = () => {
+    if (passwordForm.new !== passwordForm.confirm) {
+      setSnackbar({
+        open: true,
+        message: "Yeni şifreler eşleşmiyor.",
+        severity: "error",
+      });
+      return;
+    }
+
+    // mock update
+    setPasswordForm({ current: "", new: "", confirm: "" });
+    setPasswordMode(false);
+    setSnackbar({
+      open: true,
+      message: "Şifre başarıyla güncellendi.",
+      severity: "success",
+    });
   };
 
   if (loading)
@@ -105,7 +149,7 @@ export default function ProfilePage() {
             borderRadius: 4,
           }}
         >
-          {/* Profil Görseli */}
+          {/* Avatar */}
           <Box
             sx={{
               display: "flex",
@@ -134,39 +178,47 @@ export default function ProfilePage() {
 
           <Divider sx={{ mb: 3, borderColor: "#334155" }} />
 
-          {/* Bilgi veya Form Alanı */}
-          {!editMode ? (
+          {/* Profil Formu */}
+          {!editMode && !passwordMode && (
             <>
               <Typography sx={{ mb: 1 }}>
                 <strong>Email:</strong> {user.email ?? "—"}
               </Typography>
-
               {user.summary && (
                 <Typography sx={{ mb: 1 }}>
                   <strong>Özet:</strong> {user.summary}
                 </Typography>
               )}
-
-              {user.created_at && (
-                <Typography sx={{ mb: 1 }}>
-                  <strong>Kayıt Tarihi:</strong>{" "}
-                  {new Date(user.created_at).toLocaleDateString()}
-                </Typography>
-              )}
-
-              <Button
-                variant="contained"
-                sx={{
-                  mt: 3,
-                  bgcolor: "#3b82f6",
-                  "&:hover": { bgcolor: "#2563eb" },
-                }}
-                onClick={() => setEditMode(true)}
-              >
-                Profili Düzenle
-              </Button>
+              <Box sx={{ display: "flex", gap: 2, mt: 3 }}>
+                <Button
+                  fullWidth
+                  variant="contained"
+                  sx={{
+                    bgcolor: "#3b82f6",
+                    "&:hover": { bgcolor: "#2563eb" },
+                  }}
+                  onClick={() => setEditMode(true)}
+                >
+                  Profili Düzenle
+                </Button>
+                <Button
+                  fullWidth
+                  variant="outlined"
+                  sx={{
+                    color: "white",
+                    borderColor: "#475569",
+                    "&:hover": { borderColor: "#93c5fd" },
+                  }}
+                  onClick={() => setPasswordMode(true)}
+                >
+                  Şifre Değiştir
+                </Button>
+              </Box>
             </>
-          ) : (
+          )}
+
+          {/* Profil Düzenleme */}
+          {editMode && (
             <>
               <TextField
                 label="Ad"
@@ -253,8 +305,81 @@ export default function ProfilePage() {
               </Box>
             </>
           )}
+
+          {/* Şifre Değiştirme */}
+          {passwordMode && (
+            <>
+              <TextField
+                label="Mevcut Şifre"
+                name="current"
+                type="password"
+                value={passwordForm.current}
+                onChange={handlePasswordChange}
+                fullWidth
+                margin="dense"
+                InputProps={{
+                  sx: { bgcolor: "#1e293b", color: "white", borderRadius: 2 },
+                }}
+              />
+              <TextField
+                label="Yeni Şifre"
+                name="new"
+                type="password"
+                value={passwordForm.new}
+                onChange={handlePasswordChange}
+                fullWidth
+                margin="dense"
+                InputProps={{
+                  sx: { bgcolor: "#1e293b", color: "white", borderRadius: 2 },
+                }}
+              />
+              <TextField
+                label="Yeni Şifre (Tekrar)"
+                name="confirm"
+                type="password"
+                value={passwordForm.confirm}
+                onChange={handlePasswordChange}
+                fullWidth
+                margin="dense"
+                InputProps={{
+                  sx: { bgcolor: "#1e293b", color: "white", borderRadius: 2 },
+                }}
+              />
+              <Box
+                sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}
+              >
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  onClick={() => setPasswordMode(false)}
+                >
+                  Vazgeç
+                </Button>
+                <Button
+                  variant="contained"
+                  sx={{
+                    bgcolor: "#3b82f6",
+                    "&:hover": { bgcolor: "#2563eb" },
+                  }}
+                  onClick={handlePasswordSave}
+                >
+                  Güncelle
+                </Button>
+              </Box>
+            </>
+          )}
         </Paper>
       </Box>
+
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={() => setSnackbar((s) => ({ ...s, open: false }))}
+      >
+        <Alert severity={snackbar.severity} sx={{ width: "100%" }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </DashboardLayout>
   );
 }

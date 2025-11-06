@@ -14,21 +14,19 @@ import AdminProjectsPage from "./pages/AdminProjectsPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import ContentPage from "./pages/ContentPage";
+import MessagesPage from "./pages/MessagesPage";
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/projects/:id" element={<ProjectDetailPage />} />
-
-        {/* Public Routes */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/projects" element={<PublicProjectsPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<LoginPage />} />
 
-        {/* Protected Dashboard Routes */}
+        {/* Dashboard Routes */}
         <Route
           path="/dashboard"
           element={
@@ -58,6 +56,23 @@ function App() {
           element={
             <ProtectedRoute>
               <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/content"
+          element={
+            <ProtectedRoute>
+              <ContentPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard/messages"
+          element={
+            <ProtectedRoute>
+              <MessagesPage />
             </ProtectedRoute>
           }
         />
